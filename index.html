@@ -3,59 +3,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASF Filmes — ASF</title>
-<meta name="description" content="Guia de filmes e documentários sobre mulheres no surf">
+<meta name="theme-color" content="#102c35">
+<title>ASF Filmes — Histórias que inspiram no surf</title>
+<meta name="description" content="Descubra filmes, séries e documentários sobre mulheres, histórias e cultura do surf. Monte sua lista e acompanhe o que já assistiu.">
 <link rel="canonical" href="https://acarolmourad-commits.github.io/asf-filmes/">
-<style>
-:root{--rosa:#ff4d8d;--roxo:#7b2ff7;--areia:#fff5ec;--mar:#00c2cb}
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:linear-gradient(160deg,#fff5ec,#ffe3f1 60%,#e0f7fa);min-height:100vh;color:#333}
-header{background:linear-gradient(90deg,var(--rosa),var(--roxo));color:#fff;padding:2rem 1rem;text-align:center}
-header h1{font-size:2rem} header p{opacity:.9;margin-top:.4rem}
-nav{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;padding:.8rem;background:#fff;box-shadow:0 2px 8px #0001;position:sticky;top:0;z-index:10}
-nav a{background:var(--areia);border:1px solid #ffd3e6;color:#c2185b;padding:.3rem .7rem;border-radius:20px;font-size:.78rem;text-decoration:none}
-main{max-width:760px;margin:1.5rem auto;padding:0 1rem}
-.card{background:#fff;border-radius:16px;padding:1.4rem;box-shadow:0 4px 16px #7b2ff720;margin-bottom:1.2rem}
-.card h2{color:var(--roxo);margin-bottom:.6rem;font-size:1.2rem}
-button{background:linear-gradient(90deg,var(--rosa),var(--roxo));color:#fff;border:none;padding:.6rem 1.2rem;border-radius:24px;font-size:1rem;cursor:pointer;margin:.2rem 0}
-input,select,textarea{padding:.5rem;border:1px solid #ddd;border-radius:10px;width:100%;margin:.3rem 0;font-size:1rem}
-.xp{position:fixed;bottom:1rem;right:1rem;background:#fff;border:2px solid var(--rosa);border-radius:24px;padding:.4rem 1rem;font-weight:bold;color:var(--roxo);box-shadow:0 4px 12px #0002}
-footer{text-align:center;padding:2rem;font-size:.8rem;color:#888}
-</style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"ASF Filmes","url":"https://acarolmourad-commits.github.io/asf-filmes/","applicationCategory":"SportsApplication","operatingSystem":"Web","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"ASF — Associação Surf Feminino","url":"https://acarolmourad-commits.github.io/asf-app/"}}
-</script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="ASF Filmes — ASF">
-<meta property="og:description" content="Guia de filmes e documentários sobre mulheres no surf">
+<meta property="og:title" content="ASF Filmes — Histórias que inspiram no surf">
+<meta property="og:description" content="Uma seleção de filmes, séries e documentários para se inspirar no universo do surf.">
 <meta property="og:url" content="https://acarolmourad-commits.github.io/asf-filmes/">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:image" content="https://acarolmourad-commits.github.io/thumbnails/asf-filmes.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://acarolmourad-commits.github.io/thumbnails/asf-filmes.jpg">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1643806355443576" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ASF Filmes","url":"https://acarolmourad-commits.github.io/asf-filmes/","applicationCategory":"EntertainmentApplication","operatingSystem":"Web","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"ASF — Associação Surf Feminino","url":"https://asf.surf/"}}
+</script>
+<style>
+:root{color-scheme:light;--ink:#17343b;--muted:#62777a;--ocean:#0d4852;--teal:#168b87;--coral:#f07868;--sand:#f7f3eb;--line:#e5e9e5;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f6f2;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:var(--ocean)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f07868;outline-offset:3px}
+.site-header{background:radial-gradient(circle at 85% 15%,#267c78 0,transparent 35%),linear-gradient(135deg,#102c35,#124e57 65%,#176b68);color:white;padding:clamp(2.5rem,8vw,5.5rem) 1.2rem 3.5rem;position:relative;overflow:hidden}
+.site-header:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff22;border-radius:50%;right:-130px;bottom:-240px;box-shadow:0 0 0 35px #ffffff09,0 0 0 75px #ffffff06}
+.header-inner,.main-inner,.footer-inner{max-width:1040px;margin:auto;position:relative}
+.eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#a8e1d7}
+h1{font-size:clamp(2.6rem,8vw,5rem);line-height:.98;letter-spacing:-.055em;margin:.75rem 0 1rem;max-width:720px}
+.site-header p{max-width:580px;color:#d4e7e3;font-size:1.05rem;margin:0}
+.header-note{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;border:1px solid #ffffff40;border-radius:999px;padding:.45rem .8rem;color:#e7f4f0;font-size:.82rem}
+main{max-width:1040px;margin:-1.25rem auto 0;padding:0 1rem 3rem;position:relative}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.4rem}
+.stat{background:white;border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem;box-shadow:0 8px 28px #17343b0b}
+.stat strong{display:block;font-size:1.55rem;line-height:1.2;color:var(--ocean);font-variant-numeric:tabular-nums}
+.stat span{font-size:.78rem;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin:2rem 0 1rem}
+.section-head h2{font-size:1.45rem;letter-spacing:-.03em;margin:0}
+.section-head p{margin:.2rem 0 0;color:var(--muted);font-size:.9rem}
+.tools{display:flex;gap:.7rem;flex-wrap:wrap;margin:1rem 0 1.2rem}
+.search-wrap{flex:1 1 250px;position:relative}
+.search-wrap span{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--muted)}
+input[type=search]{width:100%;border:1px solid #d8e1dc;border-radius:12px;background:white;padding:.85rem .9rem .85rem 2.5rem;font:inherit;color:var(--ink)}
+.filter-btn{border:1px solid #d8e1dc;background:white;color:var(--ocean);border-radius:999px;padding:.65rem .95rem;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.filter-btn[aria-pressed=true]{background:var(--ocean);color:white;border-color:var(--ocean)}
+.film-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.film{background:white;border:1px solid var(--line);border-radius:18px;padding:1.2rem;display:flex;flex-direction:column;min-height:205px;box-shadow:0 6px 20px #17343b08;transition:transform .18s ease,box-shadow .18s ease}
+.film:hover{transform:translateY(-3px);box-shadow:0 12px 28px #17343b12}
+.film-top{display:flex;justify-content:space-between;gap:.6rem;align-items:center}
+.kind{display:inline-flex;background:#e9f4f0;color:#17655f;border-radius:999px;padding:.28rem .62rem;font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.year{font-size:.8rem;color:var(--muted);font-weight:700}
+.film h3{font-size:1.18rem;line-height:1.25;margin:1rem 0 .45rem;letter-spacing:-.02em}
+.film p{font-size:.9rem;color:var(--muted);margin:0 0 1rem}
+.film-bottom{margin-top:auto;padding-top:.8rem;border-top:1px solid #eef1ed;display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+.check-label{display:flex;align-items:center;gap:.55rem;font-size:.85rem;font-weight:700;cursor:pointer}
+.check-label input{width:19px;height:19px;accent-color:var(--teal);margin:0}
+.watched{color:#16806f;font-size:.75rem;font-weight:800}
+.empty{grid-column:1/-1;background:white;border:1px dashed #cbd8d2;border-radius:16px;padding:2rem;text-align:center;color:var(--muted)}
+.progress-card{background:linear-gradient(115deg,#e5f2ed,#f8f4e9);border:1px solid #dce9df;border-radius:18px;padding:1.2rem;margin-top:1.5rem}
+.progress-line{height:9px;background:#d3e1d9;border-radius:99px;overflow:hidden;margin:.8rem 0 .45rem}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),#73bba1);border-radius:99px;transition:width .25s ease}
+.progress-copy{display:flex;justify-content:space-between;gap:1rem;font-size:.82rem;color:var(--muted)}
+.ecosystem{margin-top:2rem;background:var(--ocean);color:white;border-radius:20px;padding:1.4rem}
+.ecosystem h2{margin:0 0 .35rem;font-size:1.2rem}
+.ecosystem p{margin:0;color:#d2e5e1;font-size:.9rem}
+.ecosystem a{color:#bce9dd;font-weight:700}
+footer{padding:1.5rem 1rem 2rem;text-align:center;color:var(--muted);font-size:.8rem}
+footer a{color:var(--ocean)}
+.xp-pill{position:fixed;right:1rem;bottom:1rem;z-index:20;background:#102f38;color:white;border:1px solid #ffffff30;border-radius:999px;padding:.65rem 1rem;box-shadow:0 8px 24px #102f3850;font-size:.85rem;font-weight:800}
+.xp-pill span{color:#f6d88b}
+@media(max-width:650px){.summary{gap:.5rem}.stat{padding:.8rem}.stat strong{font-size:1.25rem}.stat span{font-size:.7rem}.film-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.site-header{padding-bottom:3rem}main{padding-left:.85rem;padding-right:.85rem}.film{min-height:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-<header><h1>🎬 ASF Filmes</h1><p>Guia de filmes e documentários sobre mulheres no surf</p></header>
-
+<header class="site-header">
+  <div class="header-inner">
+    <div class="eyebrow">Associação de Surf Feminino apresenta</div>
+    <h1>Histórias que<br>movem o mar.</h1>
+    <p>Filmes, séries e documentários para conhecer quem abriu caminhos, celebrar o surf feminino e se inspirar dentro e fora d’água.</p>
+    <div class="header-note">🎬 Sua próxima sessão começa aqui</div>
+  </div>
+</header>
 <main>
-<div class="card"><h2>🎬 Para se inspirar no sofá</h2><div id="lista"></div></div>
-<div class="card"><h2>⭐ Minha lista</h2><p>Marque os já assistidos e ganhe XP!</p><p>Assistidos: <b id="n">0</b></p></div>
-<div class="card"><h2>🌐 Ecossistema ASF</h2><p>Ganhe XP aqui e veja seu progresso no <a href="https://acarolmourad-commits.github.io/asf-ranking/">ASF Ranking</a>. Explore tudo no <a href="https://acarolmourad-commits.github.io/">Hub ASF</a>.</p></div>
+  <section class="summary" aria-label="Seu resumo">
+    <div class="stat"><strong id="watched-total">0</strong><span>títulos assistidos</span></div>
+    <div class="stat"><strong id="total-films">6</strong><span>títulos na seleção</span></div>
+    <div class="stat"><strong id="progress-percent">0%</strong><span>da lista concluída</span></div>
+  </section>
+
+  <div class="section-head">
+    <div><h2>Escolha o que assistir</h2><p>Explore a seleção e marque os títulos que já viu.</p></div>
+  </div>
+  <div class="tools" role="group" aria-label="Buscar e filtrar títulos">
+    <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar por título ou tema…" aria-label="Buscar por título ou tema"></label>
+    <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Todos</button>
+    <button class="filter-btn" type="button" data-filter="unwatched" aria-pressed="false">Quero assistir</button>
+    <button class="filter-btn" type="button" data-filter="watched" aria-pressed="false">Já assisti</button>
+  </div>
+  <section id="film-list" class="film-grid" aria-live="polite" aria-label="Lista de filmes e documentários"></section>
+
+  <section class="progress-card" aria-label="Seu progresso">
+    <strong>Seu caminho pela seleção</strong>
+    <div class="progress-line" role="progressbar" aria-label="Progresso de títulos assistidos" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-copy"><span id="progress-message">Cada história é uma nova inspiração.</span><span id="progress-count">0 de 6</span></div>
+  </section>
+
+  <section class="ecosystem">
+    <h2>Faça parte da rede ASF</h2>
+    <p>Continue explorando o universo da Associação de Surf Feminino no <a href="https://asf.surf/">site oficial</a> e acompanhe seu progresso no <a href="https://acarolmourad-commits.github.io/asf-ranking/">ASF Ranking</a>.</p>
+  </section>
 </main>
-<div class="xp">⭐ XP: <span id="xp">0</span></div>
-<footer>ASF — Associação de Surf Feminino · <a href="https://acarolmourad-commits.github.io/asf-app/">asf-app</a></footer>
-<script>
-const XP=()=>parseInt(localStorage.getItem('asf_xp')||'0');
-function addXP(n){localStorage.setItem('asf_xp',XP()+n);document.getElementById('xp').textContent=XP();}
-document.getElementById('xp').textContent=XP();
-const F=[{t:"Girls Can't Surf",a:'2021',d:'A luta das pioneiras por igualdade no surf profissional. OBRIGATÓRIO.'},{t:'Maya Gabeira: Return to Nazaré',a:'2020',d:'A brasileira que voltou a surfar a onda que quase a matou.'},{t:'Blue Crush',a:'2002',d:'Clássico que inspirou uma geração de surfistas.'},{t:'Bethany Hamilton: Unstoppable',a:'2019',d:'Resiliência em estado puro após o ataque de tubarão.'},{t:'Surf Girls (Hawaii)',a:'2023',d:'Série sobre jovens talentos havaianas.'},{t:'Step Into Liquid',a:'2003',d:'O documentário definitivo sobre a cultura do surf.'}];const st=JSON.parse(localStorage.getItem('asf_filmes')||'{}');function render(){document.getElementById('lista').innerHTML=F.map((f,i)=>`<div style="border-left:3px solid var(--rosa);padding:.4rem .8rem;margin:.6rem 0"><label><input type="checkbox" style="width:auto" ${st[i]?'checked':''} onchange="tgl(${i})"> <b>${f.t}</b> (${f.a})</label><p style="font-size:.85rem;color:#666">${f.d}</p></div>`).join('');document.getElementById('n').textContent=Object.values(st).filter(Boolean).length;}window.tgl=i=>{if(!st[i])addXP(10);st[i]=!st[i];localStorage.setItem('asf_filmes',JSON.stringify(st));render();};render();
-</script>
-<footer style="text-align:center;padding:18px 12px;font-size:12px;color:#567;background:transparent">ASF — Associação de Surf Feminino · <a href="https://acarolmourad-commits.github.io/asf-app/privacidade.html" style="color:#00A8CC">Privacidade</a> · <a href="https://acarolmourad-commits.github.io/asf-app/cookies.html" style="color:#00A8CC">Cookies</a> · <a href="https://acarolmourad-commits.github.io/asf-app/termos-de-uso.html" style="color:#00A8CC">Termos</a></footer>
+<div class="xp-pill" aria-live="polite">⭐ XP <span id="xp">0</span></div>
+<footer>
+  <div class="footer-inner">ASF — Associação de Surf Feminino · <a href="https://acarolmourad-commits.github.io/asf-app/">App ASF</a> · <a href="https://acarolmourad-commits.github.io/asf-app/privacidade.html">Privacidade</a> · <a href="https://acarolmourad-commits.github.io/asf-app/cookies.html">Cookies</a> · <a href="https://acarolmourad-commits.github.io/asf-app/termos-de-uso.html">Termos</a></div>
+</footer>
 <script src="https://acarolmourad-commits.github.io/asf-app/asf-network.js" defer></script>
-  <script src="https://acarolmourad-commits.github.io/asf-app/asf-redesign.js" defer></script>
+<script src="https://acarolmourad-commits.github.io/asf-app/asf-redesign.js" defer></script>
+<script>
+(function(){
+'use strict';
+const films=[
+ {title:"Girls Can't Surf",year:"2021",kind:"Documentário",description:"A luta das pioneiras por igualdade no surf profissional.",search:"pioneiras mulheres igualdade história surf"},
+ {title:"Maya Gabeira: Return to Nazaré",year:"2020",kind:"Documentário",description:"A brasileira que voltou a surfar a onda que quase a matou.",search:"Maya Gabeira Nazaré ondas grandes Brasil"},
+ {title:"Blue Crush",year:"2002",kind:"Filme",description:"Clássico que inspirou uma geração de surfistas.",search:"ficção cinema surf mulheres"},
+ {title:"Bethany Hamilton: Unstoppable",year:"2019",kind:"Documentário",description:"Uma história de resiliência após o ataque de tubarão.",search:"Bethany Hamilton superação resiliência"},
+ {title:"Surf Girls (Hawaii)",year:"2023",kind:"Série",description:"Série sobre jovens talentos havaianas.",search:"Havaí jovens talentos surf feminino"},
+ {title:"Step Into Liquid",year:"2003",kind:"Documentário",description:"Um olhar sobre diferentes personagens e a cultura do surf.",search:"cultura surf documentário"}
+];
+const storageKey='asf_filmes';
+let watched={};
+let filter='all';
+try{watched=JSON.parse(localStorage.getItem(storageKey)||'{}')||{};}catch(e){watched={};}
+const $=id=>document.getElementById(id);
+const xp=()=>{const value=parseInt(localStorage.getItem('asf_xp')||'0',10);return Number.isFinite(value)?value:0;};
+function updateXP(){ $('xp').textContent=xp(); }
+function countWatched(){return films.reduce((n,film,i)=>n+(watched[i]===true?1:0),0);}
+function updateStats(){
+ const count=countWatched(),total=films.length,percent=Math.round(count/total*100);
+ $('watched-total').textContent=count;$('total-films').textContent=total;$('progress-percent').textContent=percent+'%';
+ $('progress-fill').style.width=percent+'%';$('progress-count').textContent=count+' de '+total;
+ $('progress-bar').setAttribute('aria-valuemax',total);$('progress-bar').setAttribute('aria-valuenow',count);
+ $('progress-message').textContent=count===total?'Seleção concluída! Que venham novas histórias.':count?'Boa! Continue descobrindo novas histórias.':'Cada história é uma nova inspiração.';
+}
+function render(){
+ const term=$('search').value.trim().toLocaleLowerCase('pt-BR');
+ const visible=films.map((f,i)=>({...f,index:i})).filter(f=>{
+  const isWatched=watched[f.index]===true;
+  const matchesFilter=filter==='all'||(filter==='watched'&&isWatched)||(filter==='unwatched'&&!isWatched);
+  const haystack=(f.title+' '+f.description+' '+f.search+' '+f.kind).toLocaleLowerCase('pt-BR');
+  return matchesFilter&&haystack.includes(term);
+ });
+ $('film-list').innerHTML=visible.length?visible.map(f=>{
+  const done=watched[f.index]===true;
+  return '<article class="film"><div class="film-top"><span class="kind">'+f.kind+'</span><span class="year">'+f.year+'</span></div><h3>'+f.title+'</h3><p>'+f.description+'</p><div class="film-bottom"><label class="check-label"><input type="checkbox" data-index="'+f.index+'" '+(done?'checked':'')+' aria-label="Marcar '+f.title+' como assistido"><span>Já assisti</span></label>'+(done?'<span class="watched">✓ Concluído</span>':'<span class="year">+10 XP</span>')+'</div></article>';
+ }).join(''):'<div class="empty">Nenhum título encontrado. Experimente outra busca ou filtro.</div>';
+ updateStats();
+}
+$('search').addEventListener('input',render);
+document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+ filter=button.dataset.filter;
+ document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ render();
+}));
+$('film-list').addEventListener('change',event=>{
+ const input=event.target.closest('input[data-index]');if(!input)return;
+ const index=Number(input.dataset.index);
+ if(input.checked&&!watched[index]){
+  const current=xp();localStorage.setItem('asf_xp',String(current+10));
+ }
+ watched[index]=input.checked;
+ try{localStorage.setItem(storageKey,JSON.stringify(watched));}catch(e){}
+ updateXP();render();
+});
+updateXP();render();
+})();
+</script>
 </body>
 </html>
