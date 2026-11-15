@@ -58,6 +58,7 @@ input[type=search]{width:100%;border:1px solid #d8e1dc;border-radius:12px;backgr
 .check-label input{width:19px;height:19px;accent-color:var(--teal);margin:0}
 .watched{color:#16806f;font-size:.75rem;font-weight:800}
 .empty{grid-column:1/-1;background:white;border:1px dashed #cbd8d2;border-radius:16px;padding:2rem;text-align:center;color:var(--muted)}
+.classic-intro{margin:2.5rem 0 1rem;padding:1.25rem 1.4rem;background:linear-gradient(120deg,#f0eee5,#e7f1ec);border:1px solid #dce5dc;border-radius:18px}.classic-intro p{margin:.35rem 0 0;color:var(--muted);font-size:.9rem}.classic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.classic-progress{margin:.8rem 0 1.4rem;color:var(--muted);font-size:.82rem}.classic-progress strong{color:var(--ocean)}.classic-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem;display:flex;flex-direction:column;min-height:190px}.classic-card h3{font-size:1.12rem;line-height:1.25;margin:.9rem 0 .4rem}.classic-card p{font-size:.88rem;color:var(--muted);margin:0 0 1rem}.classic-card .film-bottom{margin-top:auto}.classic-card .kind{background:#f5eee1;color:#795b2b}.classic-progress-line{height:8px;background:#e2e8df;border-radius:99px;overflow:hidden;margin:.55rem 0}.classic-progress-fill{height:100%;width:0;background:#b58b50;transition:width .2s ease}@media(max-width:650px){.classic-grid{grid-template-columns:1fr}}
 .progress-card{background:linear-gradient(115deg,#e5f2ed,#f8f4e9);border:1px solid #dce9df;border-radius:18px;padding:1.2rem;margin-top:1.5rem}
 .progress-line{height:9px;background:#d3e1d9;border-radius:99px;overflow:hidden;margin:.8rem 0 .45rem}
 .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),#73bba1);border-radius:99px;transition:width .25s ease}
@@ -101,6 +102,16 @@ footer a{color:var(--ocean)}
   </div>
   <section id="film-list" class="film-grid" aria-live="polite" aria-label="Lista de filmes e documentários"></section>
 
+  <section class="classic-intro" aria-labelledby="classic-title">
+    <div class="eyebrow" style="color:#8a6b3e">Acervo especial · clássicos do surf</div>
+    <h2 id="classic-title">Clássicos que marcaram o surf</h2>
+    <p>Uma viagem pela história, pela cultura das praias e por filmes que ajudaram a construir o imaginário do surf — de documentários essenciais a dramas e aventuras.</p>
+  </section>
+  <div class="classic-progress"><strong id="classic-count">0 de 10 assistidos</strong> · acompanhe também sua jornada pelos clássicos
+    <div class="classic-progress-line" id="classic-progress" role="progressbar" aria-label="Progresso nos clássicos" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="classic-progress-fill" id="classic-progress-fill"></div></div>
+  </div>
+  <section id="classic-list" class="classic-grid" aria-live="polite" aria-label="Seleção de clássicos de surf"></section>
+
   <section class="progress-card" aria-label="Seu progresso">
     <strong>Seu caminho pela seleção</strong>
     <div class="progress-line" role="progressbar" aria-label="Progresso de títulos assistidos" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
@@ -130,13 +141,39 @@ const films=[
  {title:"Step Into Liquid",year:"2003",kind:"Documentário",description:"Um olhar sobre diferentes personagens e a cultura do surf.",search:"cultura surf documentário"}
 ];
 const storageKey='asf_filmes';
+const classics=[
+ {title:'The Endless Summer',year:'1966',kind:'Documentário',description:'Dois surfistas viajam pelo mundo em busca da onda perfeita. Um dos filmes mais influentes da história do surf.'},
+ {title:'Gidget',year:'1959',kind:'Comédia',description:'Uma adolescente da Califórnia descobre o surf e a cultura de praia. Um marco da popularização do surf no cinema.'},
+ {title:'Morning of the Earth',year:'1972',kind:'Surf film',description:'Uma jornada visual e musical por ondas e paisagens da Austrália, Bali e Havaí, celebrando o estilo de vida do surf.'},
+ {title:'Big Wednesday',year:'1978',kind:'Drama',description:'A amizade de três surfistas californianos atravessa os anos 1960 e 1970, entre mudanças pessoais e grandes ondas.'},
+ {title:'North Shore',year:'1987',kind:'Aventura',description:'Um jovem surfista do Arizona chega ao North Shore de Oahu para testar seu talento e aprender com a cultura local.'},
+ {title:'Point Break',year:'1991',kind:'Ação',description:'Um agente do FBI se infiltra em um grupo de assaltantes ligado ao universo do surf. Suspense e cultura de praia.'},
+ {title:'The Endless Summer II',year:'1994',kind:'Documentário',description:'Bruce Brown acompanha uma nova viagem pelo mundo em busca de ondas, retomando o espírito do clássico original.'},
+ {title:'In God’s Hands',year:'1998',kind:'Drama',description:'Três surfistas percorrem diferentes destinos em busca de ondas grandes e de um sentido para suas jornadas.'},
+ {title:'Riding Giants',year:'2004',kind:'Documentário',description:'A história do surf de ondas grandes, de pioneiros como Greg Noll à evolução das ondas gigantes e do tow-in.'},
+ {title:'Bustin’ Down the Door',year:'2008',kind:'Documentário',description:'A geração de jovens australianos e sul-africanos que chegou ao Havaí nos anos 1970 e transformou o surf profissional.'}
+];
+const classicKey='asf_filmes_classicos';
 let watched={};
 let filter='all';
+let classicWatched={};
+try{classicWatched=JSON.parse(localStorage.getItem(classicKey)||'{}')||{};}catch(e){classicWatched={};}
 try{watched=JSON.parse(localStorage.getItem(storageKey)||'{}')||{};}catch(e){watched={};}
 const $=id=>document.getElementById(id);
 const xp=()=>{const value=parseInt(localStorage.getItem('asf_xp')||'0',10);return Number.isFinite(value)?value:0;};
 function updateXP(){ $('xp').textContent=xp(); }
 function countWatched(){return films.reduce((n,film,i)=>n+(watched[i]===true?1:0),0);}
+function renderClassics(){
+ const count=classics.reduce((n,film,i)=>n+(classicWatched[i]===true?1:0),0);
+ $('classic-count').textContent=count+' de '+classics.length+' assistidos';
+ $('classic-progress').setAttribute('aria-valuemax',classics.length);
+ $('classic-progress').setAttribute('aria-valuenow',count);
+ $('classic-progress-fill').style.width=(count/classics.length*100)+'%';
+ $('classic-list').innerHTML=classics.map((f,i)=>{
+  const done=classicWatched[i]===true;
+  return '<article class="classic-card"><div class="film-top"><span class="kind">'+f.kind+'</span><span class="year">'+f.year+'</span></div><h3>'+f.title+'</h3><p>'+f.description+'</p><div class="film-bottom"><label class="check-label"><input type="checkbox" data-classic-index="'+i+'" '+(done?'checked':'')+' aria-label="Marcar '+f.title+' como assistido"><span>Já assisti</span></label>'+(done?'<span class="watched">✓ Concluído</span>':'<span class="year">+10 XP</span>')+'</div></article>';
+ }).join('');
+}
 function updateStats(){
  const count=countWatched(),total=films.length,percent=Math.round(count/total*100);
  $('watched-total').textContent=count;$('total-films').textContent=total;$('progress-percent').textContent=percent+'%';
@@ -174,7 +211,17 @@ $('film-list').addEventListener('change',event=>{
  try{localStorage.setItem(storageKey,JSON.stringify(watched));}catch(e){}
  updateXP();render();
 });
-updateXP();render();
+$('classic-list').addEventListener('change',event=>{
+ const input=event.target.closest('input[data-classic-index]');if(!input)return;
+ const index=Number(input.dataset.classicIndex);
+ if(input.checked&&!classicWatched[index]){
+  localStorage.setItem('asf_xp',String(xp()+10));
+ }
+ classicWatched[index]=input.checked;
+ try{localStorage.setItem(classicKey,JSON.stringify(classicWatched));}catch(e){}
+ updateXP();renderClassics();
+});
+updateXP();render();renderClassics();
 })();
 </script>
 </body>
